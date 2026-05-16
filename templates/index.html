@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi primer sitio web con cerebro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Mi primer sitio web con cerebro</h1>
+    <p>Escribe cómo te sientes</p>
+
+    <form method="post">
+        <textarea name="message" rows="4" cols="50"
+                  placeholder="Por ejemplo: ¡Hoy es un día estupendo! "
+                  required>{{ user_text }}</textarea><br>
+        <button type="submit">Analizar</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>Recomendación:</h3>
+        <p>{{ recommendation }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
